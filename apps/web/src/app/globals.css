@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #0d0e10;
+  --color-panel: #16181b;
+  --color-raised: #212429;
+  --color-line: #34383f;
+  --color-ink: #f4f2ee;
+  --color-muted: #a6a9b0;
+  --color-lamp: #ffb454;
+  --color-alert: #ff8a7a;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 2px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+dialog::backdrop {
+  background: rgb(5 6 7 / 0.75);
+}
+
+@utility studio-backdrop {
+  background: radial-gradient(ellipse 60% 75% at 50% 45%, #3a3d43 0%, #1d1f23 55%, var(--color-ground) 100%);
+}
+
+@utility btn-primary {
+  @apply rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ground transition-colors hover:bg-white disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted;
+}
+
+@utility btn-quiet {
+  @apply rounded-md border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-raised disabled:cursor-not-allowed disabled:text-muted;
+}
