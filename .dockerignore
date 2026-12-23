@@ -1,0 +1,7 @@
+**/node_modules
+**/.next
+apps/api/data
+.env
+.git
+docs
+pipelines
